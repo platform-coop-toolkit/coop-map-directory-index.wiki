@@ -4,7 +4,7 @@ One of the first questions I had when I joined the project in January 2020 was: 
 
 An unfinished task was to try and convert ioo.coop _Activities_ into Directory _Sectors_. The Directory uses the same taxonomy as the Resource Library and some Activities lined up exactly with Sectors. But many did not. Luckily, ioo.coop Activities were all lower case so they were easy to query using `SIMILAR TO '[a-z]%'`.
 
-This query schleps the leftover Activities into the Organization.notes field.
+This query schlepped the leftover Activities into the Organization.notes field.
 
 ```
 UPDATE mdi_organization o
