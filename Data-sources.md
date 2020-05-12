@@ -51,4 +51,22 @@ ORDER BY o.name
 ;
 ```
 
+## Ecosystem 2020 Survey
 
+Adding people to `auth_users`. Finessing `middle_name` manually.
+
+```
+INSERT INTO auth_user (date_joined, username, first_name, last_name, email, password, is_superuser, is_staff, is_active, middle_name, country, address, bio, city, notes, postal_code, state, updated_at, url, source_id, affiliation, field_of_study, projects, phone, has_profile)
+SELECT a, d, b, c, d, MD5(random()::text), false, false, false, '', '', '', '', '', '', '', '', now(), '', 3, '', '', '', '', false
+FROM surveys_ecosystem2020
+WHERE d IN (
+    SELECT d
+    FROM surveys_ecosystem2020
+    WHERE d like '%@%' AND id > 30
+    EXCEPT
+    SELECT email
+    FROM auth_user)
+ORDER BY a
+ON CONFLICT (email) DO NOTHING
+;
+```
