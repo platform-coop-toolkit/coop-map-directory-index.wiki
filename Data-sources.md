@@ -76,7 +76,7 @@ Adding organizations to `mdi_organization`. This query does not populate `many-t
 ```
 INSERT INTO mdi_organization (created_at, updated_at, admin_email, name, url, email, address, city, state, postal_code, country, founded_min_date, founded_max_date, media_url,
                               stage_id, geo_scope, geo_scope_city, geo_scope_region, geo_scope_country, num_workers,
-                              impacted_exact_number, code_availability, notes, description, logo_url
+                              impacted_exact_number, code_availability, notes, description, logo_url, source_id
                               )
 SELECT a, a,
     CASE WHEN d NOT LIKE '%@%' THEN 'difedea@newschool.edu'
@@ -116,7 +116,7 @@ SELECT a, a,
        WHEN bz LIKE '%,%' OR bz LIKE '%+' THEN regexp_replace(bz, '[,+]','','g')::int4
        ELSE bz::int
     END,
-    bd, ae, '', ''
+    bd, ae, '', '', 3
 FROM surveys_ecosystem2020
 WHERE a > '2020-03-14 16:43:01.000000'
 ORDER BY f
