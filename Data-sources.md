@@ -70,3 +70,55 @@ ORDER BY a
 ON CONFLICT (email) DO NOTHING
 ;
 ```
+
+Adding organizations to `mdi_organization`. This query does not populate `many-to-many` tables, and assigns `VA/Vatican` to Organizations lacking `country`. This were corrected manually through the Django admin.
+
+```
+INSERT INTO mdi_organization (created_at, updated_at, admin_email, name, url, email, address, city, state, postal_code, country, founded_min_date, founded_max_date, media_url,
+                              stage_id, geo_scope, geo_scope_city, geo_scope_region, geo_scope_country, num_workers,
+                              impacted_exact_number, code_availability, notes, description, logo_url
+                              )
+SELECT a, a,
+    CASE WHEN d NOT LIKE '%@%' THEN 'difedea@newschool.edu'
+       ELSE d
+    END,
+    f, g, h, q, r, cb, cc,
+    CASE
+       WHEN s IN ('Turkey','Türkiye') THEN 'TR'
+       WHEN s IN ('United Kingdom') THEN 'GB'
+       WHEN s IN ('U.S.A.', 'US & Philippines', 'USA', 'United STates', 'United States', 'United States of Amercia', 'United States of America') THEN 'US'
+       ELSE 'VA'
+    END,
+    concat(t,'-01-01')::date, concat(t,'-12-31')::date, x,
+    CASE
+       WHEN ad LIKE 'Phase 1%' THEN 1
+       WHEN ad LIKE 'Phase 2%' THEN 2
+       WHEN ad LIKE 'Phase 3%' THEN 3
+       WHEN ad LIKE 'Phase 4%' THEN 4
+       WHEN ad LIKE 'Phase 5%' THEN 5
+       ELSE NULL
+    END,
+    CASE
+       WHEN ao = 'local' THEN 'Local'
+       WHEN ao = 'regional' THEN 'Regional'
+       WHEN ao = 'national' THEN 'National'
+       WHEN ao = 'local, national' THEN 'National'
+       WHEN ao = 'international' THEN 'International'
+    END,
+    aq, ar,
+    CASE
+       WHEN "as" = 'Spain' THEN 'ES'
+        ELSE "as"
+    END,
+    ay::int,
+    CASE
+       WHEN bz = '' THEN NULL
+       WHEN bz LIKE '%,%' OR bz LIKE '%+' THEN regexp_replace(bz, '[,+]','','g')::int4
+       ELSE bz::int
+    END,
+    bd, ae, '', ''
+FROM surveys_ecosystem2020
+WHERE a > '2020-03-14 16:43:01.000000'
+ORDER BY f
+;
+```
