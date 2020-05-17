@@ -71,7 +71,7 @@ ON CONFLICT (email) DO NOTHING
 ;
 ```
 
-Adding organizations to `mdi_organization`. This query does not populate `many-to-many` tables, and assigns `VA/Vatican` to Organizations lacking `country`. This were corrected manually through the Django admin.
+Adding organizations to `mdi_organization`. This query does not populate `many-to-many` tables, and assigns `VA/Holy See` to Organizations lacking `country`. This were corrected manually through the Django admin.
 
 ```
 INSERT INTO mdi_organization (created_at, updated_at, admin_email, name, url, email, address, city, state, postal_code, country, founded_min_date, founded_max_date, media_url,
