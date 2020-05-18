@@ -108,7 +108,8 @@ SELECT a, a,
     aq, ar,
     CASE
        WHEN "as_field" = 'Spain' THEN 'ES'
-        ELSE "as_field"
+       WHEN "as_field" = 'United Kingdom' THEN 'GB'
+       ELSE "as_field"
     END,
     ay::int,
     CASE
