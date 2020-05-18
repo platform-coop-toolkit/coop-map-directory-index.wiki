@@ -13,8 +13,8 @@ I considered setting order to `-1` but this has the unfortunate side effect of d
 I will introduce this convention elsewhere if needed.
 
 ```
-                                                                                       name                                                                                       | order 
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------
+                                                                                       name                                                                                     | order 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------
 Pressure to imitate mainstream groups (e.g., “best practices”)                                                                                                                  |    10       
 Pressure to find funding in order to motivate cooperators and developers.                                                                                                       |    20       
 Pressure to compete for market share (e.g., sales, revenue, funding)                                                                                                            |    30       
