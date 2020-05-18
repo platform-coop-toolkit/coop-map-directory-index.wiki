@@ -10,7 +10,7 @@ As you can see below letting respondents contribute _ad hoc_ pressures results i
 
 I considered setting order to `-1` but this has the unfortunate side effect of displaying these choices first in the admin interface.
 
-I will introduce this convention elsewhere if needed.
+I will introduce this convention elsewhere as needed.
 
 ```
                                                                                        name                                                                                     | order 
@@ -35,4 +35,5 @@ Sustainable Growth and investment in tech and eco-vehicles                      
 Project management, recruiting, limited availability from all-volunteer team, legal questions, functioning all online, managing with no budget and all free/libre/open software |  9999       
 Financing development in this early stage. Traditional startups seems to be easier to finance with venture capital.                                                             |  9999       
 "How can different existing movements better work together, in the spirit of a global neighbourhood?"                                                                           |  9999       
-(20 rows)```
+(20 rows)
+```
