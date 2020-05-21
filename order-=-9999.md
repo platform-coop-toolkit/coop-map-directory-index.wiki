@@ -1,6 +1,6 @@
 For categorical `Organization` model fields that accept user-contributed values I've started using `order = 9999` to distinguish these values from pre-populated values that appear in dropdowns, checkboxes, and radio buttons.
 
-Two examples are `Challenges` and `LegalStatus`. Let's look at `Challenges`.
+Three examples are `Categories`, `Challenges` and `LegalStatus`. Let's look at `Challenges`.
 
 `Challenges` were originally limited to the six __Pressure to…__ categories Danny Spitzberg presented in November 2019 at the pre-conference workshop. The `order` field is used to control the order in which options appear in the ecosystem survey, in the admin pages, and eventually in the Organization profile forms.
 
